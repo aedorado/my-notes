@@ -9,6 +9,7 @@ import { QuizQuestion } from '@/lib/types';
 import { useReadingProgress } from '@/context/ReadingProgressContext';
 import ChapterContent, { extractChapterHeadings } from './ChapterContent';
 import ChapterQuiz from './ChapterQuiz';
+import ThemeToggle from '@/components/ThemeToggle';
 
 interface UniversalReaderProps {
   courseSlug: string;
@@ -321,6 +322,9 @@ export default function ReaderView({
             <polyline points="22 4 12 14.01 9 11.01" />
           </svg>
         </button>
+
+        {/* Reading Theme Toggle */}
+        <ThemeToggle variant="compact" />
 
         {/* Text Size (AA) */}
         <button

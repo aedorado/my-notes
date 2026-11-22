@@ -5,6 +5,7 @@ import Link from 'next/link';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import NoteReadingTracker from '@/components/reading/NoteReadingTracker';
 import { useReadingProgress } from '@/context/ReadingProgressContext';
+import ThemeToggle from '@/components/ThemeToggle';
 import {
   extractNoteToc,
   useScrollspy,
@@ -41,6 +42,7 @@ interface NoteReaderViewProps {
 interface SavedHighlight {
   id: string;
   text: string;
+  html?: string;
   createdAt: number;
 }
 
@@ -91,7 +93,8 @@ export default function NoteReaderView({
     x: number;
     y: number;
     text: string;
-  }>({ visible: false, x: 0, y: 0, text: '' });
+    html: string;
+  }>({ visible: false, x: 0, y: 0, text: '', html: '' });
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const articleRef = useRef<HTMLElement | null>(null);
 
@@ -128,11 +131,21 @@ export default function NoteReaderView({
       const range = selection.getRangeAt(0);
       const rect = range.getBoundingClientRect();
 
+      // Extract rich HTML so formatting (bold, italic, code, linebreaks) is maintained
+      let html = '';
+      try {
+        const cloned = range.cloneContents();
+        const div = document.createElement('div');
+        div.appendChild(cloned);
+        html = div.innerHTML.trim();
+      } catch {}
+
       setSelectionPopup({
         visible: true,
         x: rect.left + rect.width / 2,
         y: rect.top - 10,
         text,
+        html,
       });
     };
 
@@ -145,6 +158,7 @@ export default function NoteReaderView({
     const newHighlight: SavedHighlight = {
       id: Date.now().toString(),
       text: selectionPopup.text,
+      html: selectionPopup.html || undefined,
       createdAt: Date.now(),
     };
     const updated = [newHighlight, ...highlights];
@@ -152,7 +166,7 @@ export default function NoteReaderView({
     try {
       localStorage.setItem(highlightStorageKey, JSON.stringify(updated));
     } catch {}
-    setSelectionPopup({ visible: false, x: 0, y: 0, text: '' });
+    setSelectionPopup({ visible: false, x: 0, y: 0, text: '', html: '' });
     window.getSelection()?.removeAllRanges();
   };
 
@@ -197,6 +211,9 @@ export default function NoteReaderView({
                 <span className="text-[10px] text-stone-400 font-mono">({toc.length})</span>
               </button>
             )}
+
+            {/* Theme Toggle in Reading Bar */}
+            <ThemeToggle variant="compact" />
 
             {/* Font Size AA Popover */}
             <div className="relative">
@@ -499,9 +516,16 @@ export default function NoteReaderView({
                     key={h.id}
                     className="p-4 rounded-2xl bg-white border border-stone-200/90 shadow-2xs space-y-2.5"
                   >
-                    <p className="text-xs sm:text-sm text-stone-800 italic leading-relaxed border-l-2 border-amber-500 pl-3">
-                      &ldquo;{h.text}&rdquo;
-                    </p>
+                    {h.html ? (
+                      <div
+                        className="text-xs sm:text-sm text-stone-800 dark:text-stone-200 leading-relaxed border-l-2 border-amber-500 pl-3 quote-formatted space-y-1"
+                        dangerouslySetInnerHTML={{ __html: h.html }}
+                      />
+                    ) : (
+                      <p className="text-xs sm:text-sm text-stone-800 dark:text-stone-200 italic leading-relaxed border-l-2 border-amber-500 pl-3 whitespace-pre-line">
+                        &ldquo;{h.text}&rdquo;
+                      </p>
+                    )}
                     <div className="flex items-center justify-between pt-1 text-[11px] text-stone-400">
                       <span>{new Date(h.createdAt).toLocaleDateString()}</span>
                       <div className="flex items-center gap-2">

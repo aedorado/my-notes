@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Lock, Unlock, Clock, Search } from 'lucide-react';
 import { useAdmin } from '@/context/AdminContext';
 import { useSearch } from '@/context/SearchContext';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -62,8 +63,10 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* Right: Quick actions, Search & Admin */}
-        <div className="flex items-center gap-2.5">
+        {/* Right: Quick actions, Theme, Search & Admin */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          <ThemeToggle />
+
           <button
             type="button"
             onClick={() => openSearch(currentCourseSlug)}

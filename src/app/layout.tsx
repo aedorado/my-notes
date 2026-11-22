@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { ThemeProvider } from '@/context/ThemeContext';
 import { AdminProvider } from '@/context/AdminContext';
 import { SearchProvider } from '@/context/SearchContext';
 import { ReadingProgressProvider } from '@/context/ReadingProgressContext';
@@ -19,21 +20,40 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="antialiased bg-[#faf9f5] text-stone-900 min-h-screen flex flex-col">
-        <AdminProvider>
-          <ReadingProgressProvider>
-            <SearchProvider>
-              <Navbar />
-              <main className="flex-1 flex flex-col w-full">
-                {children}
-              </main>
-              <Footer />
-              <AdminModal />
-              <SearchModal />
-            </SearchProvider>
-          </ReadingProgressProvider>
-        </AdminProvider>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var saved = localStorage.getItem('mynotes_theme');
+                  var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                  document.documentElement.setAttribute('data-theme', theme);
+                  document.documentElement.classList.remove('dark', 'sepia', 'light');
+                  document.documentElement.classList.add(theme);
+                } catch(e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="antialiased min-h-screen flex flex-col">
+        <ThemeProvider>
+          <AdminProvider>
+            <ReadingProgressProvider>
+              <SearchProvider>
+                <Navbar />
+                <main className="flex-1 flex flex-col w-full">
+                  {children}
+                </main>
+                <Footer />
+                <AdminModal />
+                <SearchModal />
+              </SearchProvider>
+            </ReadingProgressProvider>
+          </AdminProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

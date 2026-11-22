@@ -2,11 +2,11 @@
 
 /* Exact AstroIITians Reader CSS tokens and typography */
 .reader-root {
-  --paper: #15171e;
-  --wash: #1c1f28;
-  --ink: #e8e6df;
-  --muted: #a6aab6;
-  --line: #2c303c;
+  --paper: #14161b;
+  --wash: #1c1f26;
+  --ink: #dce0e8;
+  --muted: #9aa2b1;
+  --line: #2b313e;
   --indigo: #aab6f4;
   --saffron: #eaa45a;
   --saffron-soft: #3a2a17;
@@ -38,6 +38,82 @@
   min-height: 100vh;
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Light theme overrides for chapter reader */
+[data-theme="light"] .reader-root,
+html.light .reader-root {
+  --paper: #faf9f5;
+  --wash: #ffffff;
+  --ink: #1a1714;
+  --muted: #67615b;
+  --line: #e5e3dc;
+  --indigo: #4338ca;
+  --saffron: #b45309;
+  --saffron-soft: #fef3c7;
+  --case: #eef2ff;
+  --case-ink: #312e81;
+  --class: #fffbeb;
+  --class-ink: #92400e;
+  --warn: #fef2f2;
+  --warn-ink: #991b1b;
+  --cure: #f0fdf4;
+  --cure-ink: #166534;
+  --ok: #166534;
+  --okbg: #dcfce7;
+  --bad: #991b1b;
+  --badbg: #fee2e2;
+}
+
+/* Sepia theme overrides for chapter reader */
+[data-theme="sepia"] .reader-root,
+html.sepia .reader-root {
+  --paper: #f5eedb;
+  --wash: #fcf7ec;
+  --ink: #3d2f1f;
+  --muted: #786650;
+  --line: #e2d5b8;
+  --indigo: #4338ca;
+  --saffron: #b45309;
+  --saffron-soft: #ede3cc;
+  --case: #eaeefb;
+  --case-ink: #312e81;
+  --class: #f7edd4;
+  --class-ink: #854d0e;
+  --warn: #fae8e8;
+  --warn-ink: #991b1b;
+  --cure: #e8f5ec;
+  --cure-ink: #166534;
+  --ok: #166534;
+  --okbg: #d4ebd9;
+  --bad: #991b1b;
+  --badbg: #f5dada;
+}
+
+/* Dark theme overrides (Eye-Care Slate Charcoal) */
+[data-theme="dark"] .reader-root,
+html.dark .reader-root {
+  --paper: #14161b;
+  --wash: #1c1f26;
+  --ink: #dce0e8;
+  --muted: #9aa2b1;
+  --line: #2b313e;
+  --indigo: #aab6f4;
+  --saffron: #eaa45a;
+  --saffron-soft: #3a2a17;
+  --case: #1e2340;
+  --case-ink: #c9d1fb;
+  --class: #33261a;
+  --class-ink: #f3c98f;
+  --warn: #3a1f1f;
+  --warn-ink: #f2b0a8;
+  --cure: #1c2f22;
+  --cure-ink: #a6d8b3;
+  --ok: #a6d8b3;
+  --okbg: #1c2f22;
+  --bad: #f2b0a8;
+  --badbg: #3a1f1f;
 }
 
 /* ---------- top bar ---------- */

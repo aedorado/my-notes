@@ -39,6 +39,10 @@ export function extractNoteToc(content: string): TocItem[] {
       }
     } else if (trimmed.startsWith('#### ')) {
       getUniqueId(trimmed.slice(5));
+    } else if (trimmed.startsWith('##### ')) {
+      getUniqueId(trimmed.slice(6));
+    } else if (trimmed.startsWith('###### ')) {
+      getUniqueId(trimmed.slice(7));
     }
   }
 

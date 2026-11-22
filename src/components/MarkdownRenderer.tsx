@@ -300,6 +300,26 @@ export default function MarkdownRenderer({
         i++;
         continue;
       }
+      if (trimmed.startsWith('##### ')) {
+        const text = trimmed.slice(6);
+        blocks.push(
+          <h5 key={`h5-${i}`} id={getUniqueId(text)} className="text-sm font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mt-3.5 mb-1.5 scroll-mt-24">
+            {parseInline(text)}
+          </h5>
+        );
+        i++;
+        continue;
+      }
+      if (trimmed.startsWith('###### ')) {
+        const text = trimmed.slice(7);
+        blocks.push(
+          <h6 key={`h6-${i}`} id={getUniqueId(text)} className="text-xs font-bold uppercase tracking-wide text-stone-500 dark:text-stone-400 mt-3 mb-1 scroll-mt-24">
+            {parseInline(text)}
+          </h6>
+        );
+        i++;
+        continue;
+      }
 
       // 3. Handle Tables
       if (trimmed.startsWith('|')) {
@@ -592,7 +612,7 @@ export default function MarkdownRenderer({
     return (
       <div
         key={`callout-${keyId}`}
-        className={`p-3.5 sm:p-4 rounded-xl border border-y-stone-200/60 border-r-stone-200/60 my-3 shadow-2xs flex flex-col gap-1.5 transition-all ${config.bg} ${config.borderLeft} ${
+        className={`callout-box p-3.5 sm:p-4 rounded-xl border border-y-stone-200/60 border-r-stone-200/60 my-3 shadow-2xs flex flex-col gap-1.5 transition-all ${config.bg} ${config.borderLeft} ${
           isListItem ? 'not-prose' : ''
         }`}
       >
@@ -701,7 +721,7 @@ export default function MarkdownRenderer({
 
     // Default regular blockquote
     return (
-      <blockquote key={`quote-${keyIndex}`} className="pl-4 border-l-4 border-accent-gold my-4 italic text-stone-650 bg-stone-50/50 py-2.5 pr-2.5 rounded-r-xl">
+      <blockquote key={`quote-${keyIndex}`} className="callout-box pl-4 border-l-4 border-accent-gold my-4 italic text-stone-650 bg-stone-50/50 py-2.5 pr-2.5 rounded-r-xl">
         {quoteLines.map((line, idx) => (
           <p key={idx} className={`${sizes.quote} mb-2 last:mb-0`}>
             {renderTextWithInlineCallout(line)}
@@ -733,7 +753,7 @@ function CollapsibleCallout({ config, title, defaultClosed, children, isPrinting
   const showContent = isOpen || isPrinting;
 
   return (
-    <div className={`rounded-xl border border-stone-200/50 my-4 overflow-hidden shadow-sm flex flex-col ${config.bg} ${config.borderLeft}`}>
+    <div className={`callout-box rounded-xl border border-stone-200/50 my-4 overflow-hidden shadow-sm flex flex-col ${config.bg} ${config.borderLeft}`}>
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full p-4 flex items-center justify-between text-left font-bold text-xs md:text-sm transition-colors hover:bg-stone-500/5"
