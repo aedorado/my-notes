@@ -22,7 +22,9 @@ const COURSES_LIST = [
   { slug: 'hastarekha', title: 'Hastarekha', icon: '✋', color: '#a37f1a' },
   { slug: 'pr-23', title: 'PR-23', icon: '🪐', color: '#b45309' },
   { slug: 'apa', title: 'APA OL27', icon: '✨', color: '#4f46e5' },
+  { slug: 'tarot', title: 'Tarot', icon: '🔮', color: '#7c3aed' },
   { slug: 'community-64', title: 'Community 64', icon: '🏛️', color: '#0d9488' },
+  { slug: 'bhakti-sandarbha', title: 'Bhakti Sandarbha', icon: '🌺', color: '#e11d48' },
 ];
 
 export default function SearchModal() {
@@ -191,11 +193,10 @@ export default function SearchModal() {
             <button
               type="button"
               onClick={() => setCourseScope(null)}
-              className={`px-2.5 py-1 rounded-lg font-semibold text-xs transition ${
-                courseScope === null
+              className={`px-2.5 py-1 rounded-lg font-semibold text-xs transition ${courseScope === null
                   ? 'bg-stone-900 text-white shadow-2xs'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-              }`}
+                }`}
             >
               All Courses
             </button>
@@ -204,11 +205,10 @@ export default function SearchModal() {
                 key={c.slug}
                 type="button"
                 onClick={() => setCourseScope(c.slug)}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold text-xs transition ${
-                  courseScope === c.slug
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold text-xs transition ${courseScope === c.slug
                     ? 'bg-stone-900 text-white shadow-2xs'
                     : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-                }`}
+                  }`}
               >
                 <span>{c.icon}</span>
                 <span>{c.title}</span>
@@ -279,11 +279,10 @@ export default function SearchModal() {
                     data-index={idx}
                     onClick={() => handleSelect(item)}
                     onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`p-3 rounded-xl cursor-pointer transition flex flex-col gap-1.5 ${
-                      isSelected
+                    className={`p-3 rounded-xl cursor-pointer transition flex flex-col gap-1.5 ${isSelected
                         ? 'bg-amber-500/10 border border-amber-300/80 shadow-2xs'
                         : 'hover:bg-stone-100/80 border border-transparent'
-                    }`}
+                      }`}
                   >
                     {/* Top Row: Course + Type + Matches */}
                     <div className="flex items-center justify-between text-[11px]">

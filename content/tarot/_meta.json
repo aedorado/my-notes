@@ -1,0 +1,11 @@
+{
+  "slug": "tarot",
+  "title": "Tarot — Complete Divination & Card Reading",
+  "description": "Comprehensive Rider-Waite-Smith Tarot foundations: 78 cards (Major & Minor Arcana), 4 elemental suits, symbolic decoding, intuition, and predictive spreads.",
+  "icon": "🔮",
+  "color"   : "#7c3aed",
+  "language": "hi",
+  "category": "mundane",
+  "public": true,
+  "defaultSection": "notes"
+}

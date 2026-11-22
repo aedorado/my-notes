@@ -28,7 +28,7 @@ export function getAllCourses(): CourseMeta[] {
     }
   }
 
-  const order = ['hastarekha', 'pr-23', 'apa', 'community-64', 'bhakti-sandarbha'];
+  const order = ['hastarekha', 'pr-23', 'apa', 'tarot', 'community-64', 'bhakti-sandarbha'];
   return courses.sort((a, b) => {
     const idxA = order.indexOf(a.slug);
     const idxB = order.indexOf(b.slug);
@@ -49,7 +49,7 @@ export function getCourseBySlug(slug: string): CourseMeta | null {
     meta.slug = slug;
 
     if (!meta.category) {
-      const mundaneSlugs = ['apa', 'hastarekha', 'pr-23'];
+      const mundaneSlugs = ['apa', 'hastarekha', 'pr-23', 'tarot'];
       meta.category = mundaneSlugs.includes(slug.toLowerCase()) ? 'mundane' : 'spiritual';
     }
 

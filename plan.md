@@ -12,6 +12,7 @@
 | `hastarekha` | Hastarekha — Vedic Palmistry | Mirrored chapters, notes, transcripts, JSON quizzes & flashcards |
 | `pr-23` | Astro Practice Batch 23 | Practicum lecture notes, chart studies, career & yogas |
 | `apa` | Applied Predictive Astrology (APA OL27) | Course notes & raw audio/video lecture transcripts |
+| `tarot` | Tarot — Complete Divination & Card Reading | RWS deck lecture notes, card symbolism & lecture transcripts |
 
 ---
 
