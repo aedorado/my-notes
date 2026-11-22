@@ -323,9 +323,6 @@ export default function ReaderView({
           </svg>
         </button>
 
-        {/* Reading Theme Toggle */}
-        <ThemeToggle variant="compact" />
-
         {/* Text Size (AA) */}
         <button
           type="button"
